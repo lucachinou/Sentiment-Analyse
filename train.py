@@ -45,7 +45,7 @@ model = Model(len(ngram_to_idx), 32, 3)
 EarlyStopping = callbacks.EarlyStopping("train_loss", patience=5, mode="min")
 checkpoint = callbacks.ModelCheckpoint("checkpoints", save_top_k=2, monitor="train_loss", mode="min")
 
-Trainer = trainer.Trainer(callbacks=[EarlyStopping, checkpoint], min_epochs=100, max_epochs=450)
+Trainer = trainer.Trainer(callbacks=[EarlyStopping, checkpoint], max_epochs=450)
 Trainer.fit(model, train_loader, eval_loader)
 
 torch.save(model.state_dict(), "model.pt")

@@ -10,7 +10,7 @@ ngrams_idx = {ng: i for i, ng in enumerate(all_ngrams)}
 model = arch.Model(len(all_ngrams), 32, 3)
 model.load_state_dict(torch.load("model.pt", map_location="cpu"))
 
-message = "Update a really awesome and frequent, they fix almost all the problems, but support is really awful and not helpful at all!"
+message = "Hello! I installed this app yesterday, but still testing it! "
 bigrams = ngrams.sentence_to_ngram_bow(message, all_ngrams)
 out = model(bigrams).unsqueeze(0)
 
