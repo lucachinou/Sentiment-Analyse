@@ -42,7 +42,7 @@ eval_loader = DataLoader(TensorDataset(X_eval, y_eval), batch_size=16, shuffle=T
 
 model = Model(len(ngram_to_idx), 32, 3)
 
-EarlyStopping = callbacks.EarlyStopping("train_loss", patience=5, mode="min")
+EarlyStopping = callbacks.EarlyStopping("val_loss", patience=5, mode="min")
 checkpoint = callbacks.ModelCheckpoint("checkpoints", save_top_k=2, monitor="train_loss", mode="min")
 
 Trainer = trainer.Trainer(callbacks=[EarlyStopping, checkpoint], max_epochs=450)
